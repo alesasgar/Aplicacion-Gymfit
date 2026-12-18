@@ -1,4 +1,4 @@
-; Instalador de GymFit Manager con Inno Setup 6.
+﻿; Instalador de GymFit Manager con Inno Setup 6.
 ; Se compila con: ISCC.exe GymFitManager.iss   (o desde construir.ps1)
 ; Las rutas son relativas a esta carpeta (inno\).
 
@@ -72,3 +72,33 @@ Name: "{autodesktop}\{#AppNombre}";               Filename: "{app}\{#AppExe}"; T
 [Run]
 ; Casilla final «Ejecutar GymFit Manager»
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppNombre}}"; Flags: nowait postinstall skipifsilent
+
+[Code]
+// Si GymFit Manager está abierto, sus ficheros están en uso y Windows no deja
+// sustituirlos ni borrarlos. Antes de instalar o desinstalar se pide cerrarlo.
+const
+  TituloVentana = 'GymFit Manager — Alta de socio';
+
+function AplicacionCerrada(): Boolean;
+begin
+  Result := True;
+  while FindWindowByWindowName(TituloVentana) <> 0 do
+  begin
+    if MsgBox('GymFit Manager está abierto. Ciérralo y pulsa Aceptar para continuar.',
+              mbInformation, MB_OKCANCEL) = IDCANCEL then
+    begin
+      Result := False;
+      Exit;
+    end;
+  end;
+end;
+
+function InitializeSetup(): Boolean;
+begin
+  Result := AplicacionCerrada();
+end;
+
+function InitializeUninstall(): Boolean;
+begin
+  Result := AplicacionCerrada();
+end;
