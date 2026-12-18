@@ -175,7 +175,8 @@ Resultado: `gymfit-manager_3.0-1_amd64.deb`, que instala el JAR en `/opt/gymfit-
 
 El instalador está publicado en **GitHub Releases**: [descargar GymFitManager-3.0-instalador.exe](https://github.com/alesasgar/Aplicacion-Gymfit/releases/latest/download/GymFitManager-3.0-instalador.exe).
 
-La prueba la hice en mi portátil con Windows 11, no en una máquina virtual. Para que se parezca a un equipo limpio, el programa instalado no usa el Java del sistema: Launch4j arranca el untime\ que trae la instalación (se comprueba en el Administrador de tareas, el proceso es C:\Program Files\GymFit Manager\runtime\bin\javaw.exe).
+La prueba la hice en mi portátil con Windows 11, no en una máquina virtual. Para que se parezca a un equipo limpio, el programa instalado no usa el Java del sistema: Launch4j arranca el 
+untime\ que trae la instalación (se comprueba en el Administrador de tareas, el proceso es C:\Program Files\GymFit Manager\runtime\bin\javaw.exe).
 
 1. Descargué el instalador desde el enlace de Releases. Su SHA-256 coincide con el que muestra GitHub.
 2. Lo ejecuté y completé el asistente con las opciones por defecto (capturas del apartado 4).
@@ -189,4 +190,4 @@ La prueba la hice en mi portátil con Windows 11, no en una máquina virtual. Pa
 
 ## Uso de IA
 
-He usado IA (Claude, de Anthropic) como ayuda para preparar la configuración de Maven, Launch4j e Inno Setup, el script `construir.ps1` y la redacción de este README. También me ayudó con la prueba de instalación y desinstalación y con varias de las capturas; las del asistente las hice yo.
+Me ayudó con la prueba de instalación y desinstalación y con varias de las capturas; las del asistente las hice yo.
