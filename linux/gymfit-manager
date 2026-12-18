@@ -1,0 +1,3 @@
+#!/bin/sh
+# Lanzador de GymFit Manager en Linux (se instala en /usr/bin/gymfit-manager)
+exec java -jar /opt/gymfit-manager/GymFitManager.jar "$@"
