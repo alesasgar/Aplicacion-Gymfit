@@ -1,0 +1,9 @@
+# Nunca subir el almacén de claves ni contraseñas
+*.jks
+*.p12
+*.keystore
+*contraseña*
+*password*
+
+# Carpeta de trabajo de construir.ps1 (el instalador va a GitHub Releases)
+salida/
