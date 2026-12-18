@@ -122,6 +122,7 @@ El script [`inno/GymFitManager.iss`](inno/GymFitManager.iss) se compila con Inno
 - **Carpeta:** por defecto `C:\Program Files\GymFit Manager`, y el asistente deja **elegir otra ruta**.
 - **Páginas del asistente:** idioma (español o inglés), bienvenida, **licencia** (hay que aceptarla), carpeta de destino, tareas (acceso directo en el escritorio), resumen, **progreso** y final con la casilla **Ejecutar GymFit Manager**.
 - **Accesos:** menú Inicio, escritorio (opcional) y desinstalador en **Configuración › Aplicaciones**.
+- **Aplicación abierta:** antes de instalar o desinstalar, el instalador comprueba si GymFit Manager está abierto y pide cerrarlo. Si siguiera abierto, Windows no dejaría borrar sus ficheros y quedarían restos en la carpeta.
 
 ### Capturas del asistente
 
@@ -130,7 +131,7 @@ El script [`inno/GymFitManager.iss`](inno/GymFitManager.iss) se compila con Inno
 | ![Idioma](capturas/01-idioma.png) | ![Bienvenida](capturas/02-bienvenida.png) |
 | ![Licencia](capturas/03-licencia.png) | ![Carpeta de destino](capturas/04-carpeta.png) |
 | ![Tareas](capturas/05-tareas.png) | ![Progreso](capturas/06-progreso.png) |
-| ![Final](capturas/07-final.png) | |
+| ![Listo para instalar](capturas/05b-preparado.png) | ![Final](capturas/07-final.png) |
 
 ## 5. Paquete Linux (.deb) con checkinstall
 
@@ -170,18 +171,17 @@ Resultado: `gymfit-manager_3.0-1_amd64.deb`, que instala el JAR en `/opt/gymfit-
 | Limpiar | `sudo apt-get clean` | Vacía la caché de paquetes descargados (`/var/cache/apt/archives`). No toca los programas instalados. |
 | Purgar | `sudo apt-get purge gymfit-manager` | Quita el programa **y** sus ficheros de configuración, sin dejar rastro. |
 
-## 6. Distribución y prueba en equipo limpio
+## 6. Distribución y prueba
 
 El instalador está publicado en **GitHub Releases**: [descargar GymFitManager-3.0-instalador.exe](https://github.com/alesasgar/Aplicacion-Gymfit/releases/latest/download/GymFitManager-3.0-instalador.exe).
 
-Prueba en una máquina virtual con Windows 11 recién instalado, sin Java:
+La prueba la hice en mi portátil con Windows 11, no en una máquina virtual. Para que se parezca a un equipo limpio, el programa instalado no usa el Java del sistema: Launch4j arranca el untime\ que trae la instalación (se comprueba en el Administrador de tareas, el proceso es C:\Program Files\GymFit Manager\runtime\bin\javaw.exe).
 
-1. Descargar el instalador desde el enlace de Releases.
-2. Ejecutarlo y completar el asistente con las opciones por defecto (capturas del apartado 4).
-3. Abrir GymFit Manager desde la casilla final del asistente y desde el menú Inicio.
-4. Desinstalarlo desde **Configuración › Aplicaciones › GymFit Manager › Desinstalar**.
-5. Comprobar que ya no existe `C:\Program Files\GymFit Manager`.
-
+1. Descargué el instalador desde el enlace de Releases. Su SHA-256 coincide con el que muestra GitHub.
+2. Lo ejecuté y completé el asistente con las opciones por defecto (capturas del apartado 4).
+3. GymFit Manager se abrió desde la casilla final del asistente.
+4. Lo desinstalé con **Desinstalar GymFit Manager**. Es el mismo desinstalador que abre **Configuración › Aplicaciones**.
+5. Comprobé que ya no existen C:\Program Files\GymFit Manager, el acceso del escritorio ni la entrada en Aplicaciones.
 | | |
 |---|---|
 | ![Descarga desde Releases](capturas/08-descarga.png) | ![Aplicación en marcha](capturas/09-aplicacion.png) |
@@ -189,4 +189,4 @@ Prueba en una máquina virtual con Windows 11 recién instalado, sin Java:
 
 ## Uso de IA
 
-He usado IA (Claude, de Anthropic) como ayuda para preparar la configuración de Maven, Launch4j e Inno Setup, el script `construir.ps1` y la redacción de este README. Las pruebas de instalación y las capturas las he hecho yo.
+He usado IA (Claude, de Anthropic) como ayuda para preparar la configuración de Maven, Launch4j e Inno Setup, el script `construir.ps1` y la redacción de este README. También me ayudó con la prueba de instalación y desinstalación y con varias de las capturas; las del asistente las hice yo.
