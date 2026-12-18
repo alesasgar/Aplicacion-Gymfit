@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- Configuración de Launch4j para GymFit Manager.
+     Las rutas son relativas a esta carpeta (launch4j/). -->
+<launch4jConfig>
+  <!-- Pestaña Basic: carpeta de salida, JAR e icono -->
+  <outfile>..\salida\app\GymFitManager.exe</outfile>
+  <!-- El JAR firmado va junto al .exe (no se mete dentro) para que conserve la firma -->
+  <dontWrapJar>true</dontWrapJar>
+  <jar>GymFitManager.jar</jar>
+  <icon>..\recursos\gymfit.ico</icon>
+  <errTitle>GymFit Manager</errTitle>
+  <downloadUrl>https://adoptium.net/</downloadUrl>
+  <chdir>.</chdir>
+  <priority>normal</priority>
+  <stayAlive>false</stayAlive>
+  <restartOnCrash>false</restartOnCrash>
+  <!-- Pestaña Header: aplicación de ventanas, sin consola -->
+  <headerType>gui</headerType>
+  <!-- Pestaña JRE: primero el Java que lleva la propia instalación (runtime\);
+       si no está, el de JAVA_HOME o el del PATH. Exige Java 21 o superior de 64 bits. -->
+  <jre>
+    <path>runtime;%JAVA_HOME%;%PATH%</path>
+    <requiresJdk>false</requiresJdk>
+    <requires64Bit>true</requires64Bit>
+    <minVersion>21</minVersion>
+    <maxHeapSize>512</maxHeapSize>
+  </jre>
+  <!-- Pestaña Version Info: datos que se ven en Propiedades › Detalles del .exe -->
+  <versionInfo>
+    <fileVersion>3.0.0.0</fileVersion>
+    <txtFileVersion>3.0</txtFileVersion>
+    <fileDescription>GymFit Manager</fileDescription>
+    <copyright>(c) 2026 Alejandro Sastre Garcia</copyright>
+    <productVersion>3.0.0.0</productVersion>
+    <txtProductVersion>3.0</txtProductVersion>
+    <productName>GymFit Manager</productName>
+    <companyName>GymFit</companyName>
+    <internalName>GymFitManager</internalName>
+    <originalFilename>GymFitManager.exe</originalFilename>
+    <language>CASTILIAN_SPANISH</language>
+  </versionInfo>
+</launch4jConfig>
